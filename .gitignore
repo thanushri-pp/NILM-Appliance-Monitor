@@ -1,0 +1,34 @@
+# Android Studio
+*.iml
+.gradle/
+.idea/
+**/.idea/
+local.properties
+/build/
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# OS files
+.DS_Store
+
+# API keys and secrets
+.env
+.env.*
+secrets.properties
+apikey.properties
+
+# Python
+backend/venv/
+venv/
+__pycache__/
+*.pyc
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Python cache
+.pytest_cache/
