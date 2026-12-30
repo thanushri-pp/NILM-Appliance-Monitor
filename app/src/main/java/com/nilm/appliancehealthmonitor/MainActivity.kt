@@ -46,11 +46,11 @@ private val GreyText = Color(0xFF929BAD)
 // --------------------------------------------------
 // BACKEND ADDRESSES
 // --------------------------------------------------
-private const val CHAT_API_URL = "http://192.168.73.225:8000/api/chat/"
-private const val ML_API_URL = "http://192.168.73.225:8000/api/appliance/washing-machine/predict"
-private const val REPORTS_API_URL = "http://192.168.73.225:8000/api/reports/summary"
-private const val ANALYTICS_API_URL = "http://192.168.73.225:8000/api/reports/analytics"
-private const val HEALTH_ALERTS_API_URL = "http://192.168.73.225:8000/api/health/alerts"
+private const val CHAT_API_URL = "http://192.168.120.225:8000/api/chat/"
+private const val ML_API_URL = "http://192.168.120.225:8000/api/appliance/washing-machine/predict"
+private const val REPORTS_API_URL = "http://192.168.120.225:8000/api/reports/summary"
+private const val ANALYTICS_API_URL = "http://192.168.120.225:8000/api/reports/analytics"
+private const val HEALTH_ALERTS_API_URL = "http://192.168.120.225:8000/api/health/alerts"
 
 // --------------------------------------------------
 // NETWORK HELPER
