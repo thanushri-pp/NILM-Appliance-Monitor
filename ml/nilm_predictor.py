@@ -5,15 +5,9 @@ import numpy as np
 import pandas as pd
 
 
-# Locate trained models
 MODEL_DIR = Path(__file__).resolve().parent / "models"
 
-
-# Load trained models and feature list
-power_model = joblib.load(
-    MODEL_DIR / "washing_machine_extra_trees.pkl"
-)
-
+# Load smaller models first
 feature_names = joblib.load(
     MODEL_DIR / "washing_machine_features.pkl"
 )
@@ -24,6 +18,21 @@ classifier_package = joblib.load(
 
 status_model = classifier_package["model"]
 threshold = classifier_package["threshold"]
+
+# Large model is loaded only when required
+power_model = None
+
+
+def get_power_model():
+    global power_model
+
+    if power_model is None:
+        power_model = joblib.load(
+            MODEL_DIR / "washing_machine_extra_trees.pkl",
+            mmap_mode="r"
+        )
+
+    return power_model
 
 
 def predict_washing_machine(mains_history):
@@ -39,7 +48,6 @@ def predict_washing_machine(mains_history):
     if (power < 0).any():
         raise ValueError("Readings cannot be negative.")
 
-    # Safety check: zero household power means appliance is OFF
     if (power.tail(20) == 0).all():
         return {
             "status": "OFF",
@@ -47,7 +55,6 @@ def predict_washing_machine(mains_history):
             "on_probability": 0.0
         }
 
-    # Extract ML features
     features = pd.DataFrame({
         "mains_rolling_20": [power.tail(20).mean()],
         "rolling_std": [power.tail(5).std(ddof=1)],
@@ -64,7 +71,8 @@ def predict_washing_machine(mains_history):
     )[0][list(status_model.classes_).index(1)]
 
     if on_probability >= threshold:
-        estimated_power = power_model.predict(features)[0]
+        model = get_power_model()
+        estimated_power = model.predict(features)[0]
         estimated_power = max(0, estimated_power)
         status = "ON"
     else:
